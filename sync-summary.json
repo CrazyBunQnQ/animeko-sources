@@ -1,9 +1,9 @@
 {
-  "official_sources": 18,
-  "candidate_sources": 248,
-  "excluded_official": 40,
-  "deduped_sources": 99,
-  "output_sources": 109,
+  "official_sources": 17,
+  "candidate_sources": 257,
+  "excluded_official": 44,
+  "deduped_sources": 102,
+  "output_sources": 111,
   "status": "partial",
   "official_url": "https://sub.creamycake.org/v1/css1.json",
   "github_query": "exportedMediaSourceDataList language:JSON -repo:CrazyBunQnQ/animeko-sources",
@@ -12,11 +12,11 @@
   "downloaded_candidates": 26,
   "skipped_candidates": [
     {
-      "url": "https://github.com/Zero-wyc/ZViewer/blob/7b5047289a46c2c03188d380ddf431e8dbfbecc7/backend-go/internal/anisubs/data/default-bt1.json",
+      "url": "https://github.com/Zero-wyc/ZViewer/blob/9c71d02a3e55c5993f41d9ad754f05e13fbc3647/backend-go/internal/anisubs/data/default-bt1.json",
       "reason": "malformed_json"
     },
     {
-      "url": "https://github.com/Zero-wyc/ZViewer/blob/7b5047289a46c2c03188d380ddf431e8dbfbecc7/backend-go/internal/anisubs/data/default-css1.json",
+      "url": "https://github.com/Zero-wyc/ZViewer/blob/9c71d02a3e55c5993f41d9ad754f05e13fbc3647/backend-go/internal/anisubs/data/default-css1.json",
       "reason": "malformed_json"
     },
     {

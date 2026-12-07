@@ -89,6 +89,111 @@
         }
       },
       {
+        "id": "animeko-jsonpath",
+        "factoryId": "web-selector",
+        "arguments": {
+          "name": "JSONPath 源",
+          "description": "JSONPath 搜索 + 频道过滤测试",
+          "searchConfig": {
+            "searchUrl": "https://anime.example.com/search?q={keyword}",
+            "rawBaseUrl": "https://anime.example.com/",
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "subjectFormatId": "jsonpath",
+            "selectorSubjectFormatA": {
+              "selectLists": "a.subject",
+              "preferShorterName": false
+            },
+            "selectorSubjectFormatIndexed": {
+              "selectNames": ".subject-name",
+              "selectLinks": "a.subject",
+              "preferShorterName": false
+            },
+            "selectorSubjectFormatJsonPathIndexed": {
+              "selectNames": "$[*]['title','name']",
+              "selectLinks": "$[*]['url','link']",
+              "preferShorterName": true
+            },
+            "channelFormatId": "index-grouped",
+            "selectorChannelFormatFlattened": {
+              "selectChannelNames": ".channel-tab a",
+              "matchChannelName": "(.*超清.*)",
+              "selectEpisodeLists": ".episode-list",
+              "selectEpisodesFromList": "a.episode",
+              "matchEpisodeSortFromName": "第\\s*(?<ep>\\d+)\\s*集"
+            },
+            "selectorChannelFormatNoChannel": {
+              "selectEpisodes": "a.episode",
+              "matchEpisodeSortFromName": "第\\s*(?<ep>\\d+)\\s*集"
+            }
+          }
+        }
+      },
+      {
+        "id": "animeko-bad-jsonpath",
+        "factoryId": "web-selector",
+        "arguments": {
+          "name": "坏规则 源",
+          "description": "JSONPath 不支持语法的隔离测试",
+          "searchConfig": {
+            "searchUrl": "https://anime.example.com/search?q={keyword}",
+            "rawBaseUrl": "https://anime.example.com/",
+            "subjectFormatId": "jsonpath",
+            "selectorSubjectFormatJsonPathIndexed": {
+              "selectNames": "$[?(@.score > 8)]",
+              "selectLinks": "$[*]['url','link']"
+            },
+            "channelFormatId": "no-channel",
+            "selectorChannelFormatNoChannel": {
+              "selectEpisodes": "a.episode"
+            }
+          }
+        }
+      },
+      {
+        "id": "animeko-episodes-default",
+        "factoryId": "web-selector",
+        "arguments": {
+          "name": "DefaultEpisodes 源",
+          "description": "showAllEpisodes 默认 false",
+          "searchConfig": {
+            "searchUrl": "https://anime.example.com/search?q={keyword}",
+            "rawBaseUrl": "https://anime.example.com/",
+            "subjectFormatId": "a",
+            "selectorSubjectFormatA": {
+              "selectLists": "a.subject"
+            },
+            "channelFormatId": "no-channel",
+            "selectorChannelFormatNoChannel": {
+              "selectEpisodes": "a.episode",
+              "matchEpisodeSortFromName": "第\\s*(?<ep>\\d+)\\s*集"
+            }
+          }
+        }
+      },
+      {
+        "id": "animeko-episodes-all",
+        "factoryId": "web-selector",
+        "arguments": {
+          "name": "ShowAllEpisodes 源",
+          "description": "showAllEpisodes 显式 true",
+          "searchConfig": {
+            "searchUrl": "https://anime.example.com/search?q={keyword}",
+            "rawBaseUrl": "https://anime.example.com/",
+            "subjectFormatId": "a",
+            "selectorSubjectFormatA": {
+              "selectLists": "a.subject"
+            },
+            "channelFormatId": "no-channel",
+            "selectorChannelFormatNoChannel": {
+              "selectEpisodes": "a.episode",
+              "matchEpisodeSortFromName": "第\\s*(?<ep>\\d+)\\s*集"
+            },
+            "showAllEpisodes": true
+          }
+        }
+      },
+      {
         "id": "helian-girigiri",
         "factoryId": "web-selector",
         "version": 2,
@@ -489,194 +594,6 @@
         "factoryId": "web-selector",
         "version": 2,
         "arguments": {
-          "name": "喵物次元",
-          "description": "直连，来自喵物次元，导航：https://mwcylink.github.io/。域名已从 mwcy.net 迁至 oxfun.app（2026-09-19 实测 302），新域可用性请自行确认。",
-          "iconUrl": "https://www.mwcy.net/upload/site/20241103-1/0e9b2520a7f643e88a7f51412f6b4665.png",
-          "searchConfig": {
-            "searchUrl": "https://1.oxfun.app/search.html?wd={keyword}+",
-            "searchUseOnlyFirstWord": true,
-            "subjectFormatId": "indexed",
-            "selectorSubjectFormatIndexed": {
-              "selectNames": ".slide-info-title",
-              "selectLinks": ".vod-detail-bnt > a ",
-              "preferShorterName": true
-            },
-            "channelFormatId": "index-grouped",
-            "selectorChannelFormatFlattened": {
-              "selectChannelNames": ".anthology-tab > .swiper-wrapper a",
-              "matchChannelName": "(?<ch>.*?-\\w+)",
-              "selectEpisodeLists": ".anthology-list-box",
-              "selectEpisodesFromList": "a",
-              "selectEpisodeLinksFromList": "",
-              "matchEpisodeSortFromName": "第\\s*(?<ep>.+)\\s*[话集]"
-            },
-            "matchVideo": {
-              "enableNestedUrl": true,
-              "matchNestedUrl": "$^",
-              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/)|(\\/video\\/.*mime_type=video)",
-              "cookies": "quality=1080",
-              "addHeadersToVideo": {
-                "referer": ""
-              }
-            }
-          },
-          "tier": 0
-        }
-      },
-      {
-        "factoryId": "web-selector",
-        "version": 2,
-        "arguments": {
-          "name": "咕咕番",
-          "description": "直连，来自咕咕番，导航：https://fb.gugufan.top/",
-          "iconUrl": "https://www.gugu3.com/upload/site/20240809-1/7128d3562abaed14571d6227e1240aab.png",
-          "searchConfig": {
-            "searchUrl": "https://www.gugu3.com/index.php/vod/search.html?wd={keyword}",
-            "searchUseOnlyFirstWord": true,
-            "subjectFormatId": "a",
-            "selectorSubjectFormatA": {
-              "selectLists": "div > div > div > div > div.detail-info > a",
-              "preferShorterName": true
-            },
-            "channelFormatId": "index-grouped",
-            "selectorChannelFormatFlattened": {
-              "selectChannelNames": ".anthology-tab  .swiper-wrapper a",
-              "matchChannelName": "^(?!.*失效)(‌)?(?<ch>.+?)(\\d+)?$",
-              "selectEpisodeLists": ".anthology-list-box",
-              "selectEpisodesFromList": "a",
-              "selectEpisodeLinksFromList": "",
-              "matchEpisodeSortFromName": "第\\s*(?<ep>.+)\\s*[话集]"
-            },
-            "matchVideo": {
-              "enableNestedUrl": true,
-              "matchNestedUrl": "$^",
-              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/)|(\\/video\\/.*mime_type=video)",
-              "cookies": "quality=1080",
-              "addHeadersToVideo": {
-                "referer": ""
-              }
-            }
-          },
-          "tier": 0
-        }
-      },
-      {
-        "factoryId": "web-selector",
-        "version": 2,
-        "arguments": {
-          "name": "【有广】2k动漫",
-          "description": "直连，来自2k动漫，导航：https://www.2kdm.org/。注意：2026-09-19 实测为验证码墙，能否用取决于自动解验证码是否成功。",
-          "iconUrl": "https://www.2kdm.org/favicon.ico",
-          "searchConfig": {
-            "searchUrl": "https://www.2kdm.org/search.php?searchword={keyword}",
-            "searchUseOnlyFirstWord": true,
-            "subjectFormatId": "a",
-            "selectorSubjectFormatA": {
-              "selectLists": "#cont_pub > dl> dd:nth-child(2) > div > a",
-              "preferShorterName": true
-            },
-            "channelFormatId": "index-grouped",
-            "selectorChannelFormatFlattened": {
-              "selectChannelNames": "#liebiao > font:nth-child(1)",
-              "matchChannelName": "^(?<ch>.+?)(\\d+)?$",
-              "selectEpisodeLists": ".playList",
-              "selectEpisodesFromList": "a",
-              "selectEpisodeLinksFromList": "",
-              "matchEpisodeSortFromName": "第\\s*(?<ep>.+)\\s*[话集]"
-            },
-            "matchVideo": {
-              "enableNestedUrl": true,
-              "matchNestedUrl": "$^",
-              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/)|(\\/video\\/.*mime_type=video)",
-              "cookies": "quality=1080",
-              "addHeadersToVideo": {
-                "referer": ""
-              }
-            }
-          }
-        }
-      },
-      {
-        "factoryId": "web-selector",
-        "version": 2,
-        "arguments": {
-          "name": "七色番2",
-          "description": "同站备用线路版；选择器已按实测的 div.video.anim 结构修正。",
-          "iconUrl": "https://www.7sefun.top/pc/img/logo.png",
-          "searchConfig": {
-            "searchUrl": "https://www.7sefun.top/vodsearch/-------------.html?wd={keyword}",
-            "searchUseOnlyFirstWord": true,
-            "searchRemoveSpecial": true,
-            "searchUseSubjectNamesCount": 1,
-            "rawBaseUrl": "",
-            "requestInterval": 3000,
-            "subjectFormatId": "indexed",
-            "selectorSubjectFormatIndexed": {
-              "selectNames": "div.video.anim > div.video-by",
-              "selectLinks": "div.video.anim > a",
-              "preferShorterName": true
-            },
-            "channelFormatId": "no-channel",
-            "selectorChannelFormatNoChannel": {
-              "selectEpisodes": "div.message-container.vod-play-list-container > span > a",
-              "selectEpisodeLinks": "",
-              "matchEpisodeSortFromName": "第\\s*(?<ep>.+)\\s*[话集]"
-            },
-            "defaultResolution": "1080P",
-            "defaultSubtitleLanguage": "CHS",
-            "onlySupportsPlayers": [],
-            "filterByEpisodeSort": true,
-            "filterBySubjectName": true,
-            "selectMedia": {
-              "distinguishSubjectName": true,
-              "distinguishChannelName": true
-            },
-            "matchVideo": {
-              "enableNestedUrl": true,
-              "matchNestedUrl": "^.+(m3u8|vip|xigua\\.php).+\\?",
-              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http(s)?:\\/\\/).+((\\.mp4)|(\\.mkv)|(m3u8)).*(\\?.+)?)|(akamaized)|(bilivideo.com)",
-              "cookies": "quality=1080",
-              "addHeadersToVideo": {
-                "referer": "",
-                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
-              }
-            }
-          },
-          "tier": 2
-        }
-      },
-      {
-        "factoryId": "rss",
-        "version": 1,
-        "arguments": {
-          "name": "AnimeGarden.CN",
-          "description": "直连,动漫花园镜像站,网址:https://animes.garden/。2026-09-19 实测 RSS 正常返回。",
-          "iconUrl": "https://gitee.com/JOJOC2H4/ani-source/raw/master/icon/AnimeGarden.svg",
-          "searchConfig": {
-            "searchUrl": "https://api.animes.garden/feed.xml?include={keyword}&type=动画",
-            "filterByEpisodeSort": true,
-            "filterBySubjectName": true
-          }
-        }
-      },
-      {
-        "factoryId": "rss",
-        "version": 1,
-        "arguments": {
-          "name": "末日动漫资源库",
-          "description": "不一定能连上。2026-09-19 实测 RSS 正常返回大量条目。",
-          "iconUrl": "https://share.acgnx.cc/favicon.ico",
-          "searchConfig": {
-            "searchUrl": "https://share.acgnx.cc/rss.xml?keyword={keyword}",
-            "filterByEpisodeSort": true,
-            "filterBySubjectName": true
-          }
-        }
-      },
-      {
-        "factoryId": "web-selector",
-        "version": 2,
-        "arguments": {
           "name": "橘子动漫",
           "description": "有验证，来自橘子动漫，导航：https://www.mgnacg.com/",
           "iconUrl": "https://r2img.nanoacg.com/favicon.png",
@@ -920,6 +837,44 @@
               "matchChannelName": "",
               "selectEpisodeLists": ".module-list.module-player-list",
               "selectEpisodesFromList": "a[title]",
+              "selectEpisodeLinksFromList": "",
+              "matchEpisodeSortFromName": "第\\s*(?<ep>.+)\\s*[话集]"
+            },
+            "matchVideo": {
+              "enableNestedUrl": true,
+              "matchNestedUrl": "$^",
+              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http).+\\.(mp4|m3u8|flv|mkv))|(url=(?<v>http(s)?:\\/\\/.+\\.(mp4|m3u8|flv|mkv)))|(^http(s)?:\\/\\/(?!.*http).+(sign\\.bytetos|sign\\.byteimg|mcloud\\.139|cloudflarestorage|tos-cn)\\.com(?!.*\\.ts).+(-expires|-signature))|((bilivideo|akamaized|szbdyd)\\.com(?!.*\\.ts))|(\\/video\\/tos\\/)|(\\/video\\/.*mime_type=video)",
+              "cookies": "quality=1080",
+              "addHeadersToVideo": {
+                "referer": ""
+              }
+            }
+          },
+          "tier": 1
+        }
+      },
+      {
+        "factoryId": "web-selector",
+        "version": 2,
+        "arguments": {
+          "name": "喵物次元",
+          "description": "直连，来自喵物次元，导航：https://mwcylink.github.io/",
+          "iconUrl": "https://www.mwcy.net/upload/site/20241103-1/0e9b2520a7f643e88a7f51412f6b4665.png",
+          "searchConfig": {
+            "searchUrl": "https://www.mwcy.net/search.html?wd={keyword}+",
+            "searchUseOnlyFirstWord": true,
+            "rawBaseUrl": "",
+            "subjectFormatId": "a",
+            "selectorSubjectFormatA": {
+              "selectLists": ".detail-info > a",
+              "preferShorterName": true
+            },
+            "channelFormatId": "index-grouped",
+            "selectorChannelFormatFlattened": {
+              "selectChannelNames": ".anthology-tab > .swiper-wrapper a",
+              "matchChannelName": "^(?<ch>.+?)(\\d+)?$",
+              "selectEpisodeLists": ".anthology-list-box",
+              "selectEpisodesFromList": "a",
               "selectEpisodeLinksFromList": "",
               "matchEpisodeSortFromName": "第\\s*(?<ep>.+)\\s*[话集]"
             },
@@ -1187,6 +1142,72 @@
         "factoryId": "web-selector",
         "version": 2,
         "arguments": {
+          "name": "咕咕番",
+          "description": "直连，来自咕咕番，网址：https://www.gugufan.xyz/",
+          "iconUrl": "https://gitee.com/JOJOC2H4/ani-source/raw/master/icon/Gugufan.png",
+          "searchConfig": {
+            "searchUrl": "https://www.gugu3.com/index.php/vod/search.html?wd={keyword}",
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "rawBaseUrl": "",
+            "requestInterval": 3000,
+            "subjectFormatId": "indexed",
+            "selectorSubjectFormatA": {
+              "selectLists": "",
+              "preferShorterName": true
+            },
+            "selectorSubjectFormatIndexed": {
+              "selectNames": ".search-box .thumb-content > .thumb-txt",
+              "selectLinks": ".search-box .thumb-menu > a",
+              "preferShorterName": true
+            },
+            "selectorSubjectFormatJsonPathIndexed": {
+              "selectLinks": "",
+              "selectNames": "",
+              "preferShorterName": true
+            },
+            "channelFormatId": "index-grouped",
+            "selectorChannelFormatFlattened": {
+              "selectChannelNames": ".anthology-tab > .swiper-wrapper a",
+              "matchChannelName": "^(?<ch>.+?)(\\d+)?$",
+              "selectEpisodeLists": ".anthology-list-box",
+              "selectEpisodesFromList": "a",
+              "selectEpisodeLinksFromList": "",
+              "matchEpisodeSortFromName": "第\\s*(?<ep>.+)\\s*[话集]"
+            },
+            "selectorChannelFormatNoChannel": {
+              "selectEpisodes": "",
+              "selectEpisodeLinks": "",
+              "matchEpisodeSortFromName": ""
+            },
+            "defaultResolution": "1080P",
+            "defaultSubtitleLanguage": "CHS",
+            "onlySupportsPlayers": [],
+            "filterByEpisodeSort": true,
+            "filterBySubjectName": true,
+            "selectMedia": {
+              "distinguishSubjectName": true,
+              "distinguishChannelName": true
+            },
+            "matchVideo": {
+              "enableNestedUrl": true,
+              "matchNestedUrl": "^.+(m3u8|vip|xigua\\.php).+\\?",
+              "matchVideoUrl": "(^http(s)?:\\/\\/(?!.*http(s)?:\\/\\/).+((\\.mp4)|(\\.mkv)|(m3u8)).*(\\?.+)?)|(akamaized)|(bilivideo.com)|(.+player/\\?url=(?<v>.+))",
+              "cookies": "quality=1080",
+              "addHeadersToVideo": {
+                "referer": "",
+                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
+              }
+            }
+          },
+          "tier": 1
+        }
+      },
+      {
+        "factoryId": "web-selector",
+        "version": 2,
+        "arguments": {
           "name": "Aki动漫",
           "description": "直连，来自AkiAnime，网址：https://xn--gmqr9gevarqk8t.cn/",
           "iconUrl": "https://gitee.com/JOJOC2H4/ani-source/raw/master/icon/Akianime.png",
@@ -1324,6 +1345,20 @@
           "iconUrl": "https://gitee.com/JOJOC2H4/ani-source/raw/master/icon/Nyaa.CN.png",
           "searchConfig": {
             "searchUrl": "https://nyaa.land/?page=rss&q={keyword}&c=1_0&f=0",
+            "filterByEpisodeSort": true,
+            "filterBySubjectName": true
+          }
+        }
+      },
+      {
+        "factoryId": "rss",
+        "version": 1,
+        "arguments": {
+          "name": "AnimeGarden.CN",
+          "description": "直连，动漫花园镜像站，网址：https://animes.garden/",
+          "iconUrl": "https://gitee.com/JOJOC2H4/ani-source/raw/master/icon/AnimeGarden.svg",
+          "searchConfig": {
+            "searchUrl": "https://api.animes.garden/feed.xml?include={keyword}&type=动画",
             "filterByEpisodeSort": true,
             "filterBySubjectName": true
           }
@@ -3989,6 +4024,20 @@
             }
           },
           "tier": 2
+        }
+      },
+      {
+        "factoryId": "rss",
+        "version": 1,
+        "arguments": {
+          "name": "末日动漫资源库",
+          "description": "末日动漫资源库1",
+          "iconUrl": "https://share.acgnx.cc/favicon.ico",
+          "searchConfig": {
+            "searchUrl": "https://share.acgnx.cc/rss.xml?keyword={keyword}",
+            "filterByEpisodeSort": true,
+            "filterBySubjectName": true
+          }
         }
       },
       {

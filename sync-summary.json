@@ -12,11 +12,11 @@
   "downloaded_candidates": 26,
   "skipped_candidates": [
     {
-      "url": "https://github.com/Zero-wyc/ZViewer/blob/298e6fc360fd179e5e7db278b281aa863a5af842/backend-go/internal/anisubs/data/default-bt1.json",
+      "url": "https://github.com/Zero-wyc/ZViewer/blob/1e596bb25523c910419d2ab81bca2dc863a6f4fd/backend-go/internal/anisubs/data/default-bt1.json",
       "reason": "malformed_json"
     },
     {
-      "url": "https://github.com/Zero-wyc/ZViewer/blob/298e6fc360fd179e5e7db278b281aa863a5af842/backend-go/internal/anisubs/data/default-css1.json",
+      "url": "https://github.com/Zero-wyc/ZViewer/blob/1e596bb25523c910419d2ab81bca2dc863a6f4fd/backend-go/internal/anisubs/data/default-css1.json",
       "reason": "malformed_json"
     },
     {

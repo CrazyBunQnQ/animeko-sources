@@ -1,31 +1,91 @@
 {
   "official_sources": 18,
-  "candidate_sources": 229,
-  "excluded_official": 35,
-  "deduped_sources": 86,
-  "output_sources": 108,
+  "candidate_sources": 128,
+  "excluded_official": 25,
+  "deduped_sources": 42,
+  "output_sources": 61,
   "status": "partial",
   "official_url": "https://sub.creamycake.org/v1/css1.json",
   "github_query": "exportedMediaSourceDataList language:JSON -repo:CrazyBunQnQ/animeko-sources",
   "excluded_repo": "CrazyBunQnQ/animeko-sources",
   "github_files": 30,
-  "downloaded_candidates": 26,
+  "downloaded_candidates": 11,
   "skipped_candidates": [
+    {
+      "url": "https://github.com/MajoSissi/animeko-source/blob/2498d686e7668f00850d2f5cd71e63345f9f6090/source/bt/anibt.json",
+      "reason": "HTTP 503 for https://raw.githubusercontent.com/MajoSissi/animeko-source/2498d686e7668f00850d2f5cd71e63345f9f6090/source/bt/anibt.json"
+    },
+    {
+      "url": "https://github.com/MajoSissi/animeko-source/blob/2498d686e7668f00850d2f5cd71e63345f9f6090/source/bt/H.json",
+      "reason": "HTTP 503 for https://raw.githubusercontent.com/MajoSissi/animeko-source/2498d686e7668f00850d2f5cd71e63345f9f6090/source/bt/H.json"
+    },
+    {
+      "url": "https://github.com/MajoSissi/animeko-source/blob/2498d686e7668f00850d2f5cd71e63345f9f6090/source/online/H.json",
+      "reason": "HTTP 503 for https://raw.githubusercontent.com/MajoSissi/animeko-source/2498d686e7668f00850d2f5cd71e63345f9f6090/source/online/H.json"
+    },
+    {
+      "url": "https://github.com/MajoSissi/animeko-source/blob/2498d686e7668f00850d2f5cd71e63345f9f6090/source/online/css.json",
+      "reason": "HTTP 503 for https://raw.githubusercontent.com/MajoSissi/animeko-source/2498d686e7668f00850d2f5cd71e63345f9f6090/source/online/css.json"
+    },
     {
       "url": "https://github.com/Zero-wyc/ZViewer/blob/6ee0d654b99171ac5ebdf9004faab6315e8779df/backend-go/internal/anisubs/data/default-bt1.json",
       "reason": "malformed_json"
+    },
+    {
+      "url": "https://github.com/ashurajo/Animeko/blob/beb74207a560821e8cb9603481ee1e42ac6457fd/bt1.json",
+      "reason": "HTTP 503 for https://raw.githubusercontent.com/ashurajo/Animeko/beb74207a560821e8cb9603481ee1e42ac6457fd/bt1.json"
+    },
+    {
+      "url": "https://github.com/sunsx9316/DanDanPlay_Experience/blob/c6165b2d7801b76a47e134a3890dfbb668c4394c/Mac/AniXPlayerTests/Fixtures/Animeko/rules.json",
+      "reason": "HTTP 503 for https://raw.githubusercontent.com/sunsx9316/DanDanPlay_Experience/c6165b2d7801b76a47e134a3890dfbb668c4394c/Mac/AniXPlayerTests/Fixtures/Animeko/rules.json"
+    },
+    {
+      "url": "https://github.com/SakuraGauthier/SakuraGauthier.io/blob/97360d2cc502a17ad12ece9d7a5ced72369bbad7/bt.json",
+      "reason": "HTTP 503 for https://raw.githubusercontent.com/SakuraGauthier/SakuraGauthier.io/97360d2cc502a17ad12ece9d7a5ced72369bbad7/bt.json"
     },
     {
       "url": "https://github.com/Zero-wyc/ZViewer/blob/6ee0d654b99171ac5ebdf9004faab6315e8779df/backend-go/internal/anisubs/data/default-css1.json",
       "reason": "malformed_json"
     },
     {
+      "url": "https://github.com/saber-yz/Animeko-Source/blob/f7ed7852839985bd0b09f8bfac927f97cef647cb/ceshi.json",
+      "reason": "HTTP 503 for https://raw.githubusercontent.com/saber-yz/Animeko-Source/f7ed7852839985bd0b09f8bfac927f97cef647cb/ceshi.json"
+    },
+    {
+      "url": "https://github.com/SAKURA862/AnimekoDataSource/blob/66a9a120a41179286360d4d78293528ca9b125ff/my_bt.json",
+      "reason": "HTTP 503 for https://raw.githubusercontent.com/SAKURA862/AnimekoDataSource/66a9a120a41179286360d4d78293528ca9b125ff/my_bt.json"
+    },
+    {
+      "url": "https://github.com/cxay666/ani-yuan/blob/886f1180d7cb33328618143cf073977691d80246/测试.json",
+      "reason": "HTTP 503 for https://raw.githubusercontent.com/cxay666/ani-yuan/886f1180d7cb33328618143cf073977691d80246/测试.json"
+    },
+    {
+      "url": "https://github.com/NieR4ever/ani-sub/blob/51636f977a6e6a8f24c7a2fe11dfee15fddb985f/css.json",
+      "reason": "HTTP 503 for https://raw.githubusercontent.com/NieR4ever/ani-sub/51636f977a6e6a8f24c7a2fe11dfee15fddb985f/css.json"
+    },
+    {
+      "url": "https://github.com/saber-yz/Animeko-Source/blob/f7ed7852839985bd0b09f8bfac927f97cef647cb/Animeko-SourceWeb.json",
+      "reason": "HTTP 503 for https://raw.githubusercontent.com/saber-yz/Animeko-Source/f7ed7852839985bd0b09f8bfac927f97cef647cb/Animeko-SourceWeb.json"
+    },
+    {
       "url": "https://github.com/XYL333FYQ/TongMu/blob/a184ff7a2bc2fc205a0a6e09b498c5db1e176f84/backend/src/services/anisubs/default-bt1.json",
-      "reason": "malformed_json"
+      "reason": "HTTP 503 for https://raw.githubusercontent.com/XYL333FYQ/TongMu/a184ff7a2bc2fc205a0a6e09b498c5db1e176f84/backend/src/services/anisubs/default-bt1.json"
+    },
+    {
+      "url": "https://github.com/NieR4ever/NieR4ever.github.io/blob/ee15fa706968adb36dfd59d4a7102ec074af65ef/sub.json",
+      "reason": "HTTP 503 for https://raw.githubusercontent.com/NieR4ever/NieR4ever.github.io/ee15fa706968adb36dfd59d4a7102ec074af65ef/sub.json"
+    },
+    {
+      "url": "https://github.com/luckylca/BiliEnhance/blob/69a73507f6d6fb466af303fa9a79dccf146679b7/app/src/main/assets/animeko-default-sources/bt1.json",
+      "reason": "HTTP 503 for https://raw.githubusercontent.com/luckylca/BiliEnhance/69a73507f6d6fb466af303fa9a79dccf146679b7/app/src/main/assets/animeko-default-sources/bt1.json"
     },
     {
       "url": "https://github.com/qwerasd11223/-/blob/83cb9070702056fedc83e16348a2037e852bff2e/deepseek_json_20250516_3abab3.json",
-      "reason": "malformed_json"
+      "reason": "HTTP 503 for https://raw.githubusercontent.com/qwerasd11223/-/83cb9070702056fedc83e16348a2037e852bff2e/deepseek_json_20250516_3abab3.json"
+    },
+    {
+      "url": "https://github.com/999-lang/auvfun-js/blob/15df985bf5870ae5dd409e8ba7db5c73325f6c58/ani.json",
+      "reason": "HTTP 503 for https://raw.githubusercontent.com/999-lang/auvfun-js/15df985bf5870ae5dd409e8ba7db5c73325f6c58/ani.json"
     }
   ],
   "used_github_token": true
